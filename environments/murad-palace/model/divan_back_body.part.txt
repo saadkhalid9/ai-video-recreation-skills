@@ -1,0 +1,15 @@
+partdown 2
+part "Back divan" {
+  material "Beech" (density: 0.0007 g/mm3)
+  color "#f2e6c9"
+  made by saw then sew as "Joinery and upholstery"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  param length: length = 200 in 150..210 "Length"
+  param depth: length = 52 in 40..60 "Depth"
+  // Low bench with a panelled front
+  sketch bench_plan on xy { bench = rect(length, depth, center: [0, -depth / 2]) }
+  bench = extrude(bench_plan, 20)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

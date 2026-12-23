@@ -1,0 +1,13 @@
+partdown 2
+part "Brazier, ember" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#f07a2a"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Glowing coals
+  sketch glow_plan on xz { side = rect(21, 2, center: [10.5, 32]) }
+  glow = revolve(glow_plan, axis: y)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

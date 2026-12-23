@@ -1,0 +1,14 @@
+partdown 2
+part "Back wall, pale" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#d3e9e6"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+
+  // Plain pale tiles behind the sultan. why: this wall stays calm so that he stands out
+  sketch calm_plan on xz(-5) { field = rect(148, 84, center: [0, 88], corner: 2) }
+  calm_tiles = extrude(calm_plan, 0.8)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

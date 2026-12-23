@@ -1,0 +1,13 @@
+partdown 2
+part "Hanging lamp, turquoise" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#2fa9b3"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Turquoise glass body
+  sketch body_plan on xz { side = path([0, 262], line([5, 262]), arc([20, 282], radius: 20, way: ccw), arc([7, 296], radius: 18, way: ccw), line([10, 304]), line([0, 304])) }
+  glass_body = revolve(body_plan, axis: y)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

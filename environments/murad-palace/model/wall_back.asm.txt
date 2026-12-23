@@ -1,0 +1,20 @@
+partdown 2
+assembly "Back wall" {
+  use body = part("wall_back_body.part")
+  use pale = part("wall_back_pale.part")
+  use turquoise = part("wall_back_turquoise.part")
+  use glow = part("wall_back_glow.part")
+  use red = part("wall_back_red.part")
+  use gold = part("wall_back_gold.part")
+  use blue = part("wall_back_blue.part")
+
+  // Each colour is a part of its own, drawn in place
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint hold_body = fixed(base, body.seat, same_way: true)
+  joint hold_pale = fixed(base, pale.seat, same_way: true)
+  joint hold_turquoise = fixed(base, turquoise.seat, same_way: true)
+  joint hold_glow = fixed(base, glow.seat, same_way: true)
+  joint hold_red = fixed(base, red.seat, same_way: true)
+  joint hold_gold = fixed(base, gold.seat, same_way: true)
+  joint hold_blue = fixed(base, blue.seat, same_way: true)
+}

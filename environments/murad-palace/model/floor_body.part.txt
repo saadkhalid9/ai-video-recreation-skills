@@ -1,0 +1,13 @@
+partdown 2
+part "Marble floor" {
+  material "Marble" (density: 0.0027 g/mm3)
+  color "#ece3d2"
+  made by cut as "Stone cutting"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Marble slab the room stands on, open toward the front
+  sketch slab_plan on xy { slab = polygon([[-286, -190], [286, -190], [286, 88], [118, 256], [-118, 256], [-286, 88]]) }
+  slab = extrude(slab_plan, 6)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

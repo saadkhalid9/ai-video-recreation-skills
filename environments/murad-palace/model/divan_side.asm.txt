@@ -1,0 +1,14 @@
+partdown 2
+assembly "Side divan" {
+  use body = part("divan_side_body.part")
+  use turquoise = part("divan_side_turquoise.part")
+  use crimson = part("divan_side_crimson.part")
+  use gold = part("divan_side_gold.part")
+
+  // Each colour is a part of its own, drawn in place
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint hold_body = fixed(base, body.seat, same_way: true)
+  joint hold_turquoise = fixed(base, turquoise.seat, same_way: true)
+  joint hold_crimson = fixed(base, crimson.seat, same_way: true)
+  joint hold_gold = fixed(base, gold.seat, same_way: true)
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Fireplace wall, cream" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#f2e6c9"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+
+  // Chimney breast with an arched hearth
+  sketch breast_plan on xy { breast = polygon([[-46, 5], [-46, -12], [-30, -30], [30, -30], [46, -12], [46, 5]]) }
+  breast = extrude(breast_plan, 92)
+  sketch hearth_plan on xz(30) { hearth = path([-25, 4], line([25, 4]), line([25, 46]), arc([0, 74], radius: 28.18, way: ccw), arc([-25, 46], radius: 28.18, way: ccw)) }
+  hearth = cut(hearth_plan, depth: 32)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 2
+part "Gilded dome, turquoise" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#2fa9b3"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  let ball_z = -87.8
+  let front = 142
+  sketch edge_gem_plan on xz(front + 5) {
+    gem = rect(6, 6, turn: 45 deg)
+    side_gems = repeat(gem, at: row(from: [186, 3.5], to: [290, 3.5], count: 9)) + repeat(gem, at: row(from: [-290, 3.5], to: [-186, 3.5], count: 9))
+    arch_gems = repeat(gem, at: plot(a, from: 32, to: 148, count: 29, at: [200 * cos(a * 1 deg), ball_z + 200 * sin(a * 1 deg)]))
+  }
+  edge_gems = extrude(edge_gem_plan, 1)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

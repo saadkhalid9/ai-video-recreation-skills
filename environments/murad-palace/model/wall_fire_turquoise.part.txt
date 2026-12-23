@@ -1,0 +1,50 @@
+partdown 2
+part "Fireplace wall, turquoise" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#2fa9b3"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+
+  // Tall tile panels on each side, each with a cypress and tulips
+  sketch panel_plan on xz(-5) {
+    outer = rect(33, 96, center: [63.5, 90], corner: 2)
+    inner = rect(27, 90, center: [63.5, 90], corner: 2)
+    edge = outer - inner
+    both = edge + mirror(edge, across: y)
+  }
+  panel_edges = extrude(panel_plan, 1.4)
+
+  // Pale leaf down the middle of each cypress
+  sketch leaf_plan on xz(-3.8) {
+    leaf = path([63.5, 68], arc([63.5, 108], radius: 96.2881, way: ccw), arc([63.5, 68], radius: 96.2881, way: ccw))
+    leaves = leaf + mirror(leaf, across: y)
+  }
+  leaves = extrude(leaf_plan, 0.6)
+  sketch rosette_plan on xz(1) {
+    rosette = spin(circle(d: 9, center: [7, 0]), count: 8) - circle(d: 7)
+    all = repeat(rosette, at: [[-84, 228], [84, 228]])
+    small = spin(circle(d: 4.4, center: [3.4, 0]), count: 6)
+    more = repeat(small, at: [[-58, 237], [58, 237], [-94, 204], [94, 204], [-96, 184], [96, 184], [-96.6, 164], [96.6, 164]])
+  }
+  rosettes = extrude(rosette_plan, 1)
+
+  // Side strips of tiles below the corners
+  sketch strip_plan on xz {
+    strip = rect(9, 104, center: [96.5, 92])
+    both = strip + mirror(strip, across: y)
+  }
+  strips = extrude(strip_plan, 1)
+  sketch hearth_rim_plan on xz(30) {
+    inner = path([-25, 4], line([25, 4]), line([25, 46]), arc([0, 74], radius: 28.18, way: ccw), arc([-25, 46], radius: 28.18, way: ccw))
+    outer = path([-28, 4], line([28, 4]), line([28, 46]), arc([0, 78], radius: 32.2857, way: ccw), arc([-28, 46], radius: 32.2857, way: ccw))
+    rim = outer - inner
+  }
+  hearth_rim = extrude(hearth_rim_plan, 1.6)
+  // Tall gilded hood
+  sketch hood_low on xy(92) { outline = polygon([[-50, 5], [-50, -14], [-33, -34], [33, -34], [50, -14], [50, 5]]) }
+  sketch hood_mid on xy(100) { outline = polygon([[-50, 5], [-50, -14], [-33, -34], [33, -34], [50, -14], [50, 5]]) }
+  hood_lip = loft([hood_low, hood_mid])
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

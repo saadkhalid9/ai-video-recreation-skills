@@ -1,0 +1,12 @@
+partdown 2
+part "Brazier, coal" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#7a5148"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  sketch coal_plan on xy(33) { coals = repeat(ngon(5, across: 6.4), at: [[-12, -5], [-4, -12], [6, -11], [13, -3], [11, 7], [2, 11], [-9, 8], [0, 0]]) }
+  coals = extrude(coal_plan, 4.5)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

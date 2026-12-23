@@ -1,0 +1,23 @@
+partdown 2
+part "Palace carpet, cream" {
+  material "Wool" (density: 0.0004 g/mm3)
+  color "#f2e6c9"
+  made by sew as "Hand knotting"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  sketch flower_plan on xy(1.4) {
+    flower = spin(circle(d: 5, center: [3.8, 0]), count: 6)
+    long = repeat(flower, at: row(from: [-120, 105], to: [120, 105], count: 9)) + repeat(flower, at: row(from: [-120, -125], to: [120, -125], count: 9))
+    short = repeat(flower, at: row(from: [-135, 76], to: [-135, -96], count: 7)) + repeat(flower, at: row(from: [135, 76], to: [135, -96], count: 7))
+  }
+  flowers = extrude(flower_plan, 0.4)
+  sketch heart_plan on xy(1.4) { heart = spin(circle(d: 18, center: [50, 0]), count: 16) + circle(d: 102) }
+  heart = extrude(heart_plan, 0.4)
+  // Fringe at both ends
+  sketch fringe_plan on xy {
+    threads = repeat(rect(8, 1.6), at: row(from: [154, -138], to: [154, 118], count: 40)) + repeat(rect(8, 1.6), at: row(from: [-154, -138], to: [-154, 118], count: 40))
+  }
+  fringe = extrude(fringe_plan, 0.6)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

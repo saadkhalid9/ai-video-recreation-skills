@@ -1,0 +1,13 @@
+partdown 2
+part "Corner colonnette" {
+  material "Gilded wood" (density: 0.0006 g/mm3)
+  color "#d9a531"
+  made by turn then coat as "Turned and gilded"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Slim gilded post in a corner of the room
+  sketch side_plan on xz { side = polygon([[0, 0], [3.9, 0], [3.9, 6], [2.6, 10], [2.6, 262], [3.9, 268], [3.9, 276], [0, 276]]) }
+  post = revolve(side_plan, axis: y)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

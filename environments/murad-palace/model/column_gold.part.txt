@@ -1,0 +1,17 @@
+partdown 2
+part "Marble column, gold" {
+  material "Gilded plaster" (density: 0.0013 g/mm3)
+  color "#d9a531"
+  made by coat as "Gilding"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  param height: length = 294 in 250..340 "Height"
+  // Gilded foot and capital
+  sketch foot_plan on xz { side = polygon([[0, 0], [13, 0], [13, 8], [11, 10], [11, 16], [9.6, 20], [0, 20]]) }
+  foot = revolve(foot_plan, axis: y)
+  sketch cap_low on xy(height - 32) { outline = ngon(8, across: 17) }
+  sketch cap_mid on xy(height - 10) { outline = ngon(8, across: 25) }
+  capital = loft([cap_low, cap_mid])
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

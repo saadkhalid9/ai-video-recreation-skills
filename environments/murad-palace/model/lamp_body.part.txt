@@ -1,0 +1,24 @@
+partdown 2
+part "Hanging lamp" {
+  material "360 brass"
+  color "#d9a531"
+  made by spin then solder as "Metal spinning"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // The room's middle is the origin, and the heights are those of the room
+  sketch stem_plan on xz { side = polygon([[0, 304], [1.4, 304], [1.4, 450], [6, 450], [6, 452.8], [0, 452.8]]) }
+  stem = revolve(stem_plan, axis: y)
+  sketch belt_plan on xz { side = polygon([[20.6, 279], [22.4, 279], [22.4, 284], [20.6, 284]]) }
+  belt = revolve(belt_plan, axis: y)
+  sketch drop_plan on xz { side = polygon([[0, 246], [2.6, 252], [1.4, 257], [5.6, 260], [5.6, 262], [0, 262]]) }
+  drop = revolve(drop_plan, axis: y)
+  // Wide ring for the little oil lights
+  sketch hoop_plan on xz { side = rect(4, 5, center: [50, 281.5], corner: 1) }
+  hoop = revolve(hoop_plan, axis: y)
+  sketch spoke_plan on xy(280) { spokes = spin(rect(28, 2.4, center: [35.5, 0]), count: 4) }
+  spokes = extrude(spoke_plan, 3)
+  chain = tube(along: [[50, 0, 283], [0.8, 0, 345]], d: 1.6)
+  chains = spin(chain, count: 4, about: z)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

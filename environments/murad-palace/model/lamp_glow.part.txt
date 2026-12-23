@@ -1,0 +1,13 @@
+partdown 2
+part "Hanging lamp, glow" {
+  material "Coloured glass" (density: 0.0025 g/mm3)
+  color "#ffd987"
+  made by cut as "Glass cutting"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Ten glowing glass cups
+  sketch cup_plan on xy(284) { cups = turn(spin(circle(d: 9, center: [50, 0]), count: 10), 9 deg) }
+  cups = extrude(cup_plan, 10)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 2
+part "Blue dome painting" {
+  material "Paint" (density: 0.0013 g/mm3)
+  color "#2456a6"
+  made by coat as "Painted by hand"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Thin painted layer on the inside of the dome, in the dome's own axes
+  sketch layer_plan on xz {
+    outer = circle(r: 241.8, center: [0, -87.8])
+    inner = circle(r: 240.9, center: [0, -87.8])
+    space = rect(300, 200, center: [150, 112.5])
+    side = (outer - inner) & space
+  }
+  layer = revolve(layer_plan, axis: y)
+  sketch pattern_plan on xy(-10) {
+    long = spin(path([70, 0], arc([192, 0], radius: 103.025, way: ccw), arc([70, 0], radius: 103.025, way: ccw)), count: 16)
+    heart = spin(path([82, 0], arc([174, 0], radius: 94.167, way: ccw), arc([82, 0], radius: 94.167, way: ccw)), count: 16)
+    bands = circle(r: 214) - circle(r: 204) + circle(r: 62) - circle(r: 54)
+    pattern = long - heart + bands
+    shown = pattern & rect(600, 500, center: [0, 108.5])
+  }
+  pattern = cut(pattern_plan, outside: true)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

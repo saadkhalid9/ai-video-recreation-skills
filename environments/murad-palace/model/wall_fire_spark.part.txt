@@ -1,0 +1,12 @@
+partdown 2
+part "Fireplace wall, spark" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#ffd75a"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  sketch flame_heart_plan on xz(10.5) { heart = path([0, 14], arc([0, 40], radius: 21.0278, way: ccw), arc([0, 14], radius: 21.0278, way: ccw)) }
+  flame_heart = extrude(flame_heart_plan, 1.5)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

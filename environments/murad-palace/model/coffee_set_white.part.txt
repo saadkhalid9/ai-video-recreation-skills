@@ -1,0 +1,13 @@
+partdown 2
+part "Coffee set, white" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#eef2ee"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Two small cups
+  sketch cup_plan on xy(1.2) { cups = circle(d: 7, center: [-6, -8]) + circle(d: 7, center: [6, -8]) }
+  cups = extrude(cup_plan, 7)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

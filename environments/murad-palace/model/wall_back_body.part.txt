@@ -1,0 +1,28 @@
+partdown 2
+part "Back wall" {
+  material "Plaster" (density: 0.0012 g/mm3)
+  color "#eef2ee"
+  made by cast then coat as "Plaster and tile"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  param height: length = 294 in 250..340 "Wall height"
+  param thick: length = 14 in 10..24 "Wall thickness"
+  let half = 107.7
+  // One side of the eight-sided room, with slanted ends that meet its neighbors
+  sketch wall_plan on xy { outline = polygon([[-half, 0], [half, 0], [half + thick * tan(22.5 deg), thick], [-half - thick * tan(22.5 deg), thick]]) }
+  wall = extrude(wall_plan, height)
+
+  // Shallow pointed-arch recess in the wall
+  sketch recess_plan on xz { recess = path([-84, 0], line([84, 0]), line([84, 140]), arc([0, 236], radius: 96.8571, way: ccw), arc([-84, 140], radius: 96.8571, way: ccw)) }
+  recess = cut(recess_plan, depth: 5)
+
+  // Three small coloured-glass windows high in the arch
+  sketch upper_plan on xz {
+    upper_0 = path([-14, 150], line([14, 150]), line([14, 184]), arc([0, 212], radius: 35, way: ccw), arc([-14, 184], radius: 35, way: ccw)) 
+    upper_1 = path([-49, 150], line([-27, 150]), line([-27, 174]), arc([-38, 196], radius: 27.5, way: ccw), arc([-49, 174], radius: 27.5, way: ccw)) 
+    upper_2 = path([27, 150], line([49, 150]), line([49, 174]), arc([38, 196], radius: 27.5, way: ccw), arc([27, 174], radius: 27.5, way: ccw))
+  }
+  upper_windows = cut(upper_plan)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

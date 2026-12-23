@@ -1,0 +1,16 @@
+partdown 2
+part "Palace carpet, gold" {
+  material "Wool" (density: 0.0004 g/mm3)
+  color "#d9a531"
+  made by sew as "Hand knotting"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  sketch line_plan on xy(1.4) {
+    lines = rect(290, 250, center: [0, -10]) - rect(287, 247, center: [0, -10]) + rect(253, 213, center: [0, -10]) - rect(250, 210, center: [0, -10])
+  }
+  lines = extrude(line_plan, 0.4)
+  sketch spark_plan on xy(1.4) { sparks = spin(circle(d: 5, center: [69, 0]), count: 16) }
+  sparks = extrude(spark_plan, 0.4)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

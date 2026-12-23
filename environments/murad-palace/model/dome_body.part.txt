@@ -1,0 +1,40 @@
+partdown 2
+part "Gilded dome" {
+  material "Lead" (density: 0.0113 g/mm3)
+  color "#d9a531"
+  made by form then coat as "Sheet lead over timber, gilded inside"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // The room's middle is the origin, and its wall top is z = 0
+  let ball_r = 241.8
+  let ball_z = -87.8
+  let front = 142
+  // Gilded ring at the foot of the dome
+  sketch ring_plan on xz { side = polygon([[215, -3], [225, -3], [225, 0], [225.9, 0], [225.9, 5], [222.8, 7.9], [219.6, 12], [215, 6]]) }
+  foot_ring = revolve(ring_plan, axis: y)
+  sketch lining_plan on xz {
+    outer = circle(r: ball_r + 1.5, center: [0, ball_z])
+    inner = circle(r: ball_r, center: [0, ball_z])
+    space = rect(300, 200, center: [150, 112])
+    side = (outer - inner) & space
+  }
+  lining = revolve(lining_plan, axis: y)
+  // Finial on top
+  sketch finial_plan on xz { side = polygon([[0, 160.1], [9, 160.1], [6, 165], [2.4, 168], [2.4, 172], [6, 176], [6, 181], [2, 186], [2, 189], [3.6, 192], [0, 204]]) }
+  finial = revolve(finial_plan, axis: y)
+  // Sliced open so that the room can be filmed
+  sketch open_plan on xy(-20) { gone = rect(700, 300, center: [0, -front - 150]) }
+  opening = cut(open_plan)
+
+  // Gilded edge round the open front
+  sketch edge_plan on xz(front) {
+    arch_out = circle(r: 206, center: [0, ball_z]) - circle(r: 194, center: [0, ball_z])
+    above = rect(500, 200, center: [0, 104])
+    arch = arch_out & above
+    sides = rect(130, 11, center: [232, 3.5]) + rect(130, 11, center: [-232, 3.5])
+    edge = arch + sides
+  }
+  front_edge = extrude(edge_plan, 5)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

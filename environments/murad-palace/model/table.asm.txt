@@ -1,0 +1,10 @@
+partdown 2
+assembly "Coffee table" {
+  use body = part("table_body.part")
+  use cream = part("table_cream.part")
+
+  // Each colour is a part of its own, drawn in place
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint hold_body = fixed(base, body.seat, same_way: true)
+  joint hold_cream = fixed(base, cream.seat, same_way: true)
+}

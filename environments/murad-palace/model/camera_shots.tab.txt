@@ -1,0 +1,13 @@
+{
+  "title": "Camera shots",
+  "about": "Four angles to record as video backgrounds",
+  "show": "model", "format": "2.127",
+  "headline": "Click a shot to frame it",
+  "look": [0, -1, 0.06],
+  "rows": [
+    {"name": "Wide", "value": "The whole room", "look": [0, -1, 0.06], "faint": []},
+    {"name": "Low", "value": "Up at his face", "look": [0.3, -1, -0.16], "parts": ["murad.head", "murad.turban", "murad.fur"], "zoom": true, "faint": []},
+    {"name": "Shoulder", "value": "Past his shoulder", "look": [0.94, 0.3, 0.26], "parts": ["murad.fur", "murad.turban", "murad.plume"], "zoom": true, "hide": ["wall_right", "wall_slant", "divan_right", "column_right", "corner_3", "corner_4", "table", "coffee_set"], "faint": []},
+    {"name": "Fireside", "value": "Past him to the fire", "look": [0.66, -0.72, 0.2], "parts": ["murad.robe", "murad.turban", "murad.fur"], "zoom": true, "faint": []}
+  ]
+}

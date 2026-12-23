@@ -1,0 +1,10 @@
+partdown 2
+assembly "Marble floor" {
+  use body = part("floor_body.part")
+  use turquoise = part("floor_turquoise.part")
+
+  // Each colour is a part of its own, drawn in place
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint hold_body = fixed(base, body.seat, same_way: true)
+  joint hold_turquoise = fixed(base, turquoise.seat, same_way: true)
+}

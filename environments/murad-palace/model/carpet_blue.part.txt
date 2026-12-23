@@ -1,0 +1,17 @@
+partdown 2
+part "Palace carpet, blue" {
+  material "Wool" (density: 0.0004 g/mm3)
+  color "#2456a6"
+  made by sew as "Hand knotting"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  sketch border_plan on xy(1) {
+    border = rect(292, 252, center: [0, -10]) - rect(248, 208, center: [0, -10])
+  }
+  border = extrude(border_plan, 0.4)
+  // Medallion under the sultan. why: pale, so that his red hem stands out from the red carpet
+  sketch medallion_plan on xy(1) { medallion = spin(circle(d: 24, center: [66, 0]), count: 16) + circle(d: 134) }
+  medallion = extrude(medallion_plan, 0.4)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

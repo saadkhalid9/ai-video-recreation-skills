@@ -1,0 +1,52 @@
+partdown 2
+part "Window wall, blue" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#2456a6"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  let half = 107.7
+  sketch pane_1_plan on xz(-11) { pane = path([-43.5, 160], line([-24.5, 160]), line([-24.5, 180]), arc([-34, 197], radius: 19.9605, way: ccw), arc([-43.5, 180], radius: 19.9605, way: ccw)) }
+  pane_1 = extrude(pane_1_plan, 2)
+  sketch pane_2_plan on xz(-11) { pane = path([24.5, 160], line([43.5, 160]), line([43.5, 180]), arc([34, 197], radius: 19.9605, way: ccw), arc([24.5, 180], radius: 19.9605, way: ccw)) }
+  pane_2 = extrude(pane_2_plan, 2)
+  sketch cypress_plan on xz(-5) {
+    tree = path([60, 56], arc([60, 122], radius: 68.3088, way: ccw), arc([60, 56], radius: 68.3088, way: ccw))
+    foot = rect(3, 12, center: [60, 54])
+    cypress = tree + foot
+    both = cypress + mirror(cypress, across: y)
+  }
+  cypresses = extrude(cypress_plan, 1.2)
+  sketch base_star_plan on xz(-5) {
+    base_tile = rect(7, 7) + rect(7, 7, turn: 45 deg)
+    base_stars = repeat(base_tile, at: grid(center: [0, 32], count: [4, 3], step: [14, 13.5]))
+  }
+  base_stars = extrude(base_star_plan, 1)
+  // Blue star tiles in the head of the arch
+  sketch star_plan on xz(-5) {
+    head = path([-84, 140], line([84, 140]), line([84, 141]), arc([0, 236], radius: 95.7202, way: ccw), arc([-84, 141], radius: 95.7202, way: ccw))
+    clear = repeat(rect(27, 62, center: [0, 185]), at: [[0, 0]]) + rect(98, 50, center: [0, 178])
+    tile = rect(6, 6) + rect(6, 6, turn: 45 deg)
+    stars = repeat(tile, at: spread(head - clear, step: 13, stagger: true, margin: 6))
+  }
+  stars = extrude(star_plan, 0.9)
+
+  // Blue corners above the arch, with turquoise rosettes
+  sketch corner_plan on xz {
+    field = rect(202, 100, center: [0, 196])
+    gap = path([-92, 100], line([92, 100]), line([92, 140]), arc([0, 245], radius: 105.918, way: ccw), arc([-92, 140], radius: 105.918, way: ccw))
+    corners = field - gap
+  }
+  corner_tiles = extrude(corner_plan, 1)
+  sketch strip_dot_plan on xz(1) {
+    dot = rect(4.4, 4.4, turn: 45 deg)
+    all = repeat(dot, at: row(from: [96.5, 46], to: [96.5, 138], count: 9)) + repeat(dot, at: row(from: [-96.5, 46], to: [-96.5, 138], count: 9))
+  }
+  strip_dots = extrude(strip_dot_plan, 0.8)
+
+  // Blue band with an abstract gold plait. why: no lettering, so that it reads as no real text
+  sketch band_plan on xz { band = rect(half * 2 - 4, 22, center: [0, 262]) }
+  band = extrude(band_plan, 2)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

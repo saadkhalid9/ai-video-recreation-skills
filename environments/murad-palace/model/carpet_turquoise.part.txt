@@ -1,0 +1,15 @@
+partdown 2
+part "Palace carpet, turquoise" {
+  material "Wool" (density: 0.0004 g/mm3)
+  color "#2fa9b3"
+  made by sew as "Hand knotting"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Quarter medallions in the corners
+  sketch quarter_plan on xy(1) {
+    quarters = repeat(spin(circle(d: 14, center: [29, 0]), count: 12) + circle(d: 60), at: [[-124, 94], [124, 94], [-124, -114], [124, -114]]) & rect(247, 207, center: [0, -10])
+  }
+  quarters = extrude(quarter_plan, 0.4)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Marble column" {
+  material "Marble" (density: 0.0027 g/mm3)
+  color "#e3cdbb"
+  made by turn then carve as "Stone carving"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  param height: length = 294 in 250..340 "Height"
+  // Slim shaft that narrows a little toward the top
+  sketch shaft_plan on xz { side = polygon([[0, 20], [9, 20], [7.6, height - 32], [0, height - 32]]) }
+  shaft = revolve(shaft_plan, axis: y)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

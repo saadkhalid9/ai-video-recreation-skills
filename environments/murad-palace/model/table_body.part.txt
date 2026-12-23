@@ -1,0 +1,19 @@
+partdown 2
+part "Coffee table" {
+  material "Walnut" (density: 0.00065 g/mm3)
+  color "#9a6238"
+  made by saw then glue as "Joinery with inlay"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  param across: length = 50 in 40..60 "Width of the top"
+  // Eight-sided body with an arched opening in each side
+  sketch body_plan on xy { body = ngon(8, across: 40) - ngon(8, across: 34) }
+  body = extrude(body_plan, 27)
+  sketch arch_x_plan on yz { gap = path([-5.6, -1], line([5.6, -1]), line([5.6, 10]), arc([0, 19], radius: 10.0321, way: ccw), arc([-5.6, 10], radius: 10.0321, way: ccw)) }
+  arch_x = cut(arch_x_plan)
+  arches = spin(arch_x, count: 4, step: 45 deg, about: z)
+  sketch top_plan on xy(27) { top_shape = ngon(8, across: across) }
+  table_top = extrude(top_plan, 4)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

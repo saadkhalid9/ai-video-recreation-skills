@@ -1,0 +1,16 @@
+partdown 2
+part "Coffee table, cream" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#f2e6c9"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Pale shell inlay round the edge
+  sketch inlay_plan on xy(31) {
+    gem = rect(3.4, 3.4, turn: 45 deg)
+    inlay = spin(move(gem, by: [21.6, 0]), count: 24)
+  }
+  inlay = extrude(inlay_plan, 0.4)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

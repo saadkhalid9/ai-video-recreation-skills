@@ -1,0 +1,14 @@
+partdown 2
+part "Fireplace wall, fire" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#f28a2e"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  sketch flame_plan on xz(9) {
+    flames = path([0, 4.4], arc([0, 50.4], radius: 32.5921, way: ccw), arc([0, 4.4], radius: 32.5921, way: ccw)) + path([-10, 4.4], arc([-10, 36.4], radius: 24.3333, way: ccw), arc([-10, 4.4], radius: 24.3333, way: ccw)) + path([10, 4.4], arc([10, 39.4], radius: 28.5208, way: ccw), arc([10, 4.4], radius: 28.5208, way: ccw))
+  }
+  flames = extrude(flame_plan, 1.5)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

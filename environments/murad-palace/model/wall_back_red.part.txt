@@ -1,0 +1,14 @@
+partdown 2
+part "Back wall, red" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#c33f33"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  sketch jewel_0_plan on xz(-9) {
+    dots = repeat(circle(d: 12), at: [[0, 161.78], [0, 177.9], [0, 193.4]])
+  }
+  jewel_0 = extrude(jewel_0_plan, 1)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

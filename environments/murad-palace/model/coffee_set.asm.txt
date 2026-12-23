@@ -1,0 +1,12 @@
+partdown 2
+assembly "Coffee set" {
+  use body = part("coffee_set_body.part")
+  use white = part("coffee_set_white.part")
+  use coffee = part("coffee_set_coffee.part")
+
+  // Each colour is a part of its own, drawn in place
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint hold_body = fixed(base, body.seat, same_way: true)
+  joint hold_white = fixed(base, white.seat, same_way: true)
+  joint hold_coffee = fixed(base, coffee.seat, same_way: true)
+}

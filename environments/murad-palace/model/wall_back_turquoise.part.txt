@@ -1,0 +1,38 @@
+partdown 2
+part "Back wall, turquoise" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#2fa9b3"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  sketch calm_edge_plan on xz(-5) {
+    outer = rect(156, 92, center: [0, 88], corner: 3)
+    inner = rect(148, 84, center: [0, 88], corner: 2)
+    edge = outer - inner
+  }
+  calm_edge = extrude(calm_edge_plan, 1.6)
+  sketch jewel_1_plan on xz(-9) {
+    dots = repeat(circle(d: 9.46), at: [[-38, 158.74], [-38, 170.7], [-38, 182.2]])
+  }
+  jewel_1 = extrude(jewel_1_plan, 1)
+  sketch jewel_2_plan on xz(-9) {
+    dots = repeat(circle(d: 9.46), at: [[38, 158.74], [38, 170.7], [38, 182.2]])
+  }
+  jewel_2 = extrude(jewel_2_plan, 1)
+  sketch rosette_plan on xz(1) {
+    rosette = spin(circle(d: 9, center: [7, 0]), count: 8) - circle(d: 7)
+    all = repeat(rosette, at: [[-84, 228], [84, 228]])
+    small = spin(circle(d: 4.4, center: [3.4, 0]), count: 6)
+    more = repeat(small, at: [[-58, 237], [58, 237], [-94, 204], [94, 204], [-96, 184], [96, 184], [-96.6, 164], [96.6, 164]])
+  }
+  rosettes = extrude(rosette_plan, 1)
+
+  // Side strips of tiles below the corners
+  sketch strip_plan on xz {
+    strip = rect(9, 104, center: [96.5, 92])
+    both = strip + mirror(strip, across: y)
+  }
+  strips = extrude(strip_plan, 1)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

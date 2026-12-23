@@ -1,0 +1,23 @@
+partdown 2
+part "Marble floor, turquoise" {
+  material "Painted plaster" (density: 0.0012 g/mm3)
+  color "#2fa9b3"
+  made by cast then coat as "Painted relief"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Small turquoise diamonds between the marble tiles, clear of the carpet
+  sketch inlay_plan on xy(6) {
+    room = polygon([[-196, -184], [196, -184], [196, 76], [90, 168], [-90, 168], [-196, 76]])
+    rug = rect(316, 276, center: [0, -10])
+    diamond = rect(9, 9, turn: 45 deg)
+    inlay = repeat(diamond, at: spread(room - rug, step: 24, margin: 5, center: [0, -10]))
+  }
+  inlay = extrude(inlay_plan, 0.3)
+  sketch front_plan on xz(190) {
+    link = rect(3.8, 3.8, turn: 45 deg)
+    links = repeat(link, at: row(from: [-276, 3], to: [276, 3], count: 47))
+  }
+  front_links = extrude(front_plan, 0.8)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

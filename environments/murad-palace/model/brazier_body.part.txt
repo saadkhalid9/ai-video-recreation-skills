@@ -1,0 +1,16 @@
+partdown 2
+part "Brazier" {
+  material "360 brass"
+  color "#c99236"
+  made by spin then solder as "Metal spinning"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Brass bowl on a turned foot
+  sketch bowl_plan on xz { side = path([0, 0], line([20, 0]), line([20, 3]), line([9, 8]), line([6, 14]), line([9, 18]), arc([25, 30], radius: 22, way: ccw), line([31, 32]), line([31, 34.5]), line([24, 34.5]), line([22, 31]), line([0, 31])) }
+  bowl = revolve(bowl_plan, axis: y)
+  // Two carrying rings
+  ring = tube(along: spline([[29, 0, 33], [36, 0, 36], [38, 0, 30], [35, 0, 24], [29, 0, 26.5], [29, 0, 33]]), d: 1.8)
+  other_ring = spin(ring, count: 2, about: z)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

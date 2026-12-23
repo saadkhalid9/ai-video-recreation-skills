@@ -1,0 +1,26 @@
+partdown 2
+part "Red dome painting" {
+  material "Paint" (density: 0.0013 g/mm3)
+  color "#c33f33"
+  made by coat as "Painted by hand"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  // Thin painted layer on the inside of the dome, in the dome's own axes
+  sketch layer_plan on xz {
+    outer = circle(r: 241.8, center: [0, -87.8])
+    inner = circle(r: 240.9, center: [0, -87.8])
+    space = rect(300, 200, center: [150, 112.5])
+    side = (outer - inner) & space
+  }
+  layer = revolve(layer_plan, axis: y)
+  sketch pattern_plan on xy(-10) {
+    drops = spin(path([96, 0], arc([152, 0], radius: 68.333, way: ccw), arc([96, 0], radius: 68.333, way: ccw)), count: 16)
+    star = spin(path([8, 0], arc([48, 0], radius: 32.071, way: ccw), arc([8, 0], radius: 32.071, way: ccw)), count: 12)
+    dots = spin(circle(d: 13, center: [188, 0]), count: 16)
+    pattern = drops + star + turn(dots, 11.25 deg)
+    shown = pattern & rect(600, 500, center: [0, 108.5])
+  }
+  pattern = cut(pattern_plan, outside: true)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

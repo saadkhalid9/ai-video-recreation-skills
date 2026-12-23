@@ -1,0 +1,12 @@
+partdown 2
+part "Fireplace wall, glow" {
+  material "Coloured glass" (density: 0.0025 g/mm3)
+  color "#ffdf94"
+  made by cut as "Glass cutting"
+  or made by print(walls: 2, infill: 10), material "PLA"
+  sketch pane_0_plan on xz(-11) { pane = path([-12, 164], line([12, 164]), line([12, 188]), arc([0, 212], radius: 30, way: ccw), arc([-12, 188], radius: 30, way: ccw)) }
+  pane_0 = extrude(pane_0_plan, 2)
+
+  // Stands where its frame puts it in the room
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

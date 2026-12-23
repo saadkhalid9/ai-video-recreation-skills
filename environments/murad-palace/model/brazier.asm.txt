@@ -1,0 +1,12 @@
+partdown 2
+assembly "Brazier" {
+  use body = part("brazier_body.part")
+  use ember = part("brazier_ember.part")
+  use coal = part("brazier_coal.part")
+
+  // Each colour is a part of its own, drawn in place
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint hold_body = fixed(base, body.seat, same_way: true)
+  joint hold_ember = fixed(base, ember.seat, same_way: true)
+  joint hold_coal = fixed(base, coal.seat, same_way: true)
+}

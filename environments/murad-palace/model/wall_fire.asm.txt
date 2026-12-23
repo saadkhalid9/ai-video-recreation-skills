@@ -1,0 +1,26 @@
+partdown 2
+assembly "Fireplace wall" {
+  use body = part("wall_fire_body.part")
+  use glow = part("wall_fire_glow.part")
+  use red = part("wall_fire_red.part")
+  use gold = part("wall_fire_gold.part")
+  use blue = part("wall_fire_blue.part")
+  use turquoise = part("wall_fire_turquoise.part")
+  use cream = part("wall_fire_cream.part")
+  use wood = part("wall_fire_wood.part")
+  use fire = part("wall_fire_fire.part")
+  use spark = part("wall_fire_spark.part")
+
+  // Each colour is a part of its own, drawn in place
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint hold_body = fixed(base, body.seat, same_way: true)
+  joint hold_glow = fixed(base, glow.seat, same_way: true)
+  joint hold_red = fixed(base, red.seat, same_way: true)
+  joint hold_gold = fixed(base, gold.seat, same_way: true)
+  joint hold_blue = fixed(base, blue.seat, same_way: true)
+  joint hold_turquoise = fixed(base, turquoise.seat, same_way: true)
+  joint hold_cream = fixed(base, cream.seat, same_way: true)
+  joint hold_wood = fixed(base, wood.seat, same_way: true)
+  joint hold_fire = fixed(base, fire.seat, same_way: true)
+  joint hold_spark = fixed(base, spark.seat, same_way: true)
+}
