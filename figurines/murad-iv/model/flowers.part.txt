@@ -1,0 +1,28 @@
+partdown 2
+part "Cup flowers" {
+  material "PLA"
+  color "#2450a8"
+  made by print(walls: 3, infill: 15, supports: true, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  param rim: length = 15.4 in 12..20 "Rim diameter"
+  // The footed coffee cup from the picture, hollow above the coffee line
+  sketch profile on xz(38) {
+    half = path([-21, 65], line([-18.1, 65]), line([-18.6, 66.4]), spline([[-16.4, 67.4], [-14.7, 69.6], [-14.2, 72]]), line([-21 + rim / 2 - 0.2, 78]), line([-21 + rim / 2, 79.4]), line([-21 + rim / 2 - 1.1, 79.4]), line([-15.3, 77]), line([-21, 77]))
+  }
+  cup = revolve(profile, axis: y, at: -21)
+  // Blue flowers, raised in their own colour
+  sketch flower_plan on xz(38) {
+    big = move(spin(ellipse(2.3, 1.5, center: [1.35, 0]), count: 6), by: [-21, 75.1])
+    side_left = move(spin(ellipse(1.4, 1, center: [0.85, 0]), count: 5), by: [-25.6, 75.9])
+    side_right = move(spin(ellipse(1.4, 1, center: [0.85, 0]), count: 5), by: [-16.4, 75.9])
+    stem_left = stroke([[-21, 72.6], [-23.6, 73], [-25.4, 75.4]], width: 0.5)
+    stem_right = stroke([[-21, 72.6], [-18.4, 73], [-16.6, 75.4]], width: 0.5)
+    all = big + side_left + side_right + stem_left + stem_right - circle(d: 1.1, center: [-21, 75.1]) - circle(d: 0.7, center: [-25.6, 75.9]) - circle(d: 0.7, center: [-16.4, 75.9])
+  }
+  flowers = extrude(flower_plan, 0.35, wrap: cup.near([-13.86, -38, 75]))
+  // Take the cup away again, which leaves only the petals and stems
+  cup_away = cut(profile, axis: y, at: -21)
+
+  // Every colour is drawn where it stands on the finished figure
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

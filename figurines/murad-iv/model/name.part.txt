@@ -1,0 +1,19 @@
+partdown 2
+part "Name" {
+  material "PLA"
+  color "#e0a243"
+  made by print(walls: 3, infill: 15, supports: true, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  param width: length = 82 in 78..110 "Plinth diameter"
+  // Same round stand, only to bend the letters round it
+  sketch plan on xy { disc = circle(d: width) }
+  stand = extrude(plan, 6)
+  // His name across the front
+  sketch name_plan on xz { words = text("MURAD IV", height: 3.6, font: serif, at: [0, 1.1], align: center) }
+  name = extrude(name_plan, 0.6, wrap: stand.sides)
+  // Take the stand away again, which leaves only the letters
+  stand_away = cut(plan)
+
+  // Every colour is drawn where it stands on the finished figure
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

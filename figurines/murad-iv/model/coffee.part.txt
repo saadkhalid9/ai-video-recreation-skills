@@ -1,0 +1,15 @@
+partdown 2
+part "Coffee" {
+  material "PLA"
+  color "#5c3828"
+  made by print(walls: 3, infill: 15, supports: true, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  // Coffee, with a ring of bubbles along the edge
+  sketch pool on xy(77) { disc = circle(d: 11.2, center: [-21, -38]) }
+  coffee = extrude(pool, 1.2)
+  sketch froth_plan on coffee.top { bubbles = repeat(circle(d: 1), at: ring(center: [-21, -38], d: 9, count: 14)) }
+  froth = extrude(froth_plan, 0.3)
+
+  // Every colour is drawn where it stands on the finished figure
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

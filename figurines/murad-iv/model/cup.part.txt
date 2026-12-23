@@ -1,0 +1,16 @@
+partdown 2
+part "Coffee cup" {
+  material "PLA"
+  color "#f1e3cb"
+  made by print(walls: 3, infill: 15, supports: true, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  param rim: length = 15.4 in 12..20 "Rim diameter"
+  // The footed coffee cup from the picture, hollow above the coffee line
+  sketch profile on xz(38) {
+    half = path([-21, 65], line([-18.1, 65]), line([-18.6, 66.4]), spline([[-16.4, 67.4], [-14.7, 69.6], [-14.2, 72]]), line([-21 + rim / 2 - 0.2, 78]), line([-21 + rim / 2, 79.4]), line([-21 + rim / 2 - 1.1, 79.4]), line([-15.3, 77]), line([-21, 77]))
+  }
+  cup = revolve(profile, axis: y, at: -21)
+
+  // Every colour is drawn where it stands on the finished figure
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

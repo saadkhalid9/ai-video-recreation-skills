@@ -1,0 +1,17 @@
+partdown 2
+part "Plinth" {
+  material "PLA"
+  color "#5c3828"
+  made by print(walls: 3, infill: 15, supports: true, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  param width: length = 82 in 78..110 "Plinth diameter"
+  param tall: length = 6 in 6..12 "Plinth height"
+  // Round stand, wide enough to keep the top-heavy figure upright
+  sketch plan on xy { disc = circle(d: width, center: [0, 0]) }
+  stand = extrude(plan, tall)
+  edge = fillet(edges(stand.top, stand.sides), 0.8)
+  frame print_bed = place(stand.bottom, at: [0, 0])
+
+  // Every colour is drawn where it stands on the finished figure
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
