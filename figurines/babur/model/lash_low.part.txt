@@ -1,0 +1,19 @@
+partdown 2
+part "Upper lid under the low brow" {
+  material "PLA"
+  color "#4a3830"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  use head = part("head.part")
+  // The dark line of the lid.
+  line = sculpt([
+    limb([[2.4, -14.8, 23.8], [3.9, -15.1, 25.4], [6.5, -15.2, 26.1], [9.2, -14.6, 25.4], [11.2, -12.6, 23.4]], d: [0.9, 1.5, 1.6, 1.5, 0.9])
+  ], blend: 0, detail: 0.3)
+  // Seat it on the face.
+  face_side = cut(import: head)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

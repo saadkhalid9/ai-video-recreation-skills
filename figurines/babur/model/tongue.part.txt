@@ -1,0 +1,16 @@
+partdown 2
+part "Tongue" {
+  material "PLA"
+  color "#c4302b"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  use head = part("head.part")
+  // The tongue behind the lower lip.
+  tongue = sculpt([ball([0.2, -12.7, 7.9], d: [6.8, 4.4, 3.8])], blend: 0, detail: 0.25)
+  lip_side = cut(import: head)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

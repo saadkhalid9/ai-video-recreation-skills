@@ -1,0 +1,19 @@
+partdown 2
+part "Mouth" {
+  material "PLA"
+  color "#4a3830"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  let mouth_shape = formula(is: polygon([[-5.1, 6.9], [-3.1, 13.4], [0, 12.7], [2.9, 13.2], [5.3, 6.6], [0, 7.8]], corner: 0.9))
+  // The dark inside of an open mouth, with room for teeth and tongue.
+  inside = sculpt([
+    slab(mouth_shape(), 2.6, on: xz, at: [0, -12.4, 0]),
+    cut(limb([[-2, -13.4, 12.4], [2, -13.4, 12.3]], d: [[2.6, 4.4, 2.6]])),
+    cut(ball([0.2, -12.7, 7.9], d: [6.8, 4.4, 3.8]))
+  ], blend: 0, detail: 0.25)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

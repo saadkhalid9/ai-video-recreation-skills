@@ -1,0 +1,17 @@
+partdown 2
+part "Pupil under the low brow" {
+  material "PLA"
+  color "#4a3830"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Looks to one side. The small hole lets the white show as a glint.
+  pupil = sculpt([
+    ball([5.15, -15.6, 21.7], d: [3.7, 3.4, 4.6]),
+    cut(ball([4.5, -17, 22.9], d: [1.3, 9, 1.5]))
+  ], blend: 0, detail: 0.25)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

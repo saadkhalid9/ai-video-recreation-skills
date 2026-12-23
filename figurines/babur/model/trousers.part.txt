@@ -1,0 +1,21 @@
+partdown 2
+part "Trousers" {
+  material "PLA"
+  color "#efe0c0"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Baggy trousers, gathered at the ankle.
+  legs = sculpt([
+    ball([0, 0.5, 22.5], d: [27, 18, 15]),
+    limb([[6.5, 0.5, 23], [8.6, 0.2, 15.5], [8.2, 0.4, 8.5]], d: [13, 13.6, 8.6], pair: true, blend: 4),
+    raise(group([
+      limb([[5, -12, 9.5], [6, -12, 14], [9.5, -12, 18]], d: [0.8, 1.8, 0.8], pair: true),
+      limb([[9, -12, 9.5], [12, -12, 14], [14, -10, 18]], d: [0.8, 1.8, 0.8], pair: true)
+    ], on_surface: 0), by: -0.7, blend: 1)
+  ], blend: 2, detail: 0.45)
+
+  // The point where this piece joins the figure.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

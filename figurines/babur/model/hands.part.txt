@@ -1,0 +1,25 @@
+partdown 2
+part "Hand" {
+  material "PLA"
+  color "#e9a56a"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  // An open palm turned up, fingers spread in a shrug.
+  hand = sculpt([
+    group([
+      limb([[-6, 0, 0], [2, 0, 0]], d: [8, 7]),
+      ball([6.5, 0, 0.4], d: [12, 11.4, 5.8]),
+      limb([[9.5, -4, 0.4], [14.4, -6.4, 1.8], [17, -7.4, 4.6]], d: [4, 3.7, 3]),
+      limb([[10, -1.4, 0.4], [16.2, -2.4, 1.6], [19.2, -2.8, 4.4]], d: [4.2, 3.9, 3.1]),
+      limb([[10, 1.4, 0.4], [16.2, 2, 1.6], [19, 2.4, 4.6]], d: [4.2, 3.9, 3.1]),
+      limb([[9.5, 4, 0.4], [14, 6, 1.8], [16.4, 7, 4.6]], d: [3.8, 3.4, 2.7]),
+      limb([[3.6, 3.4, 0.8], [5.4, 7.8, 2.4], [7.4, 9.8, 5.2]], d: [5, 4.2, 3.2]),
+      raise(ball([7, 0, 3.4], d: [8, 7, 4]), by: -0.7, blend: 2.4)
+    ], at: [42.0, -8.2, 50.6], turn: [0, -14 deg, -27.5 deg], blend: 1.2)
+  ], blend: 1, detail: 0.4)
+
+  // The point where this piece joins the figure.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

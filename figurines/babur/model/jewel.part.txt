@@ -1,0 +1,16 @@
+partdown 2
+part "Turban jewel" {
+  material "PLA"
+  color "#1f7a80"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  use turban = part("turban.part")
+  // The teal stone.
+  stone = sculpt([group([ball([0, -1.6, 0], d: [5.3, 4.9, 7.3])], at: [6.2, -21.8, 42.3], turn: [-12 deg, 0, 14 deg])], blend: 0, detail: 0.3)
+  turban_side = cut(import: turban)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

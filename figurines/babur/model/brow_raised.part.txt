@@ -1,0 +1,19 @@
+partdown 2
+part "Raised eyebrow" {
+  material "PLA"
+  color "#4a3830"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  use head = part("head.part")
+  // A brow shot up in disbelief.
+  line = sculpt([
+    limb([[-2.4, -14.9, 28.2], [-4.6, -14.2, 31.2], [-7.6, -12.6, 32.6], [-11.4, -10.2, 31]], d: [2.2, 3.4, 3.2, 1.2])
+  ], blend: 0, detail: 0.3)
+  // Seat it on the face.
+  face_side = cut(import: head)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

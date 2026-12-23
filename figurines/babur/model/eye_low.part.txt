@@ -1,0 +1,17 @@
+partdown 2
+part "Eye under the low brow" {
+  material "PLA"
+  color "#efe0c0"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  // A wide eye that fills its socket, with a seat for the pupil.
+  white = sculpt([
+    ball([6.5, -12.4, 21.6], d: [8.4, 7, 8.8]),
+    cut(ball([5.15, -15.6, 21.7], d: [3.7, 3.4, 4.6]))
+  ], blend: 0, detail: 0.3)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

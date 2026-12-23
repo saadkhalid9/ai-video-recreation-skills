@@ -1,0 +1,33 @@
+partdown 2
+part "Head" {
+  material "PLA"
+  color "#e9a56a"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Eye size, shared with the eyes that fill the sockets.
+  param eye_w: length = 8.4 in 6..10 "Eye width"
+  param eye_h: length = 9.2 in 7..11 "Eye height"
+  let mouth_shape = formula(is: polygon([[-5.1, 6.9], [-3.1, 13.4], [0, 12.7], [2.9, 13.2], [5.3, 6.6], [0, 7.8]], corner: 0.9))
+
+  // Skull, cheeks, small chin, nose, ears and neck in one skin.
+  face = sculpt([
+    ball([0, 0.5, 22], d: [33, 31, 35]),
+    limb([[0, -3.5, 12], [0, -6, 8]], d: [[27, 23, 19], [15, 13, 9]], blend: 6),
+    ball([0, -9.5, 13], d: [24, 11, 12], blend: 5),
+    limb([[0, 0, 9], [0, 0, -5]], d: 12.5, blend: 2.5),
+    limb([[0, -15.2, 20], [0, -16.9, 17.4]], d: [2.4, 4], blend: 2.2),
+    ball([1.7, -15.6, 16.8], d: [2.4, 2.4, 2.1], pair: true, blend: 1),
+    group([
+      ball([0, 0, 0], d: [4.4, 7, 9.6]),
+      cut(ball([1.9, -0.8, 0.4], d: [3, 4, 6.2]), blend: 0.8)
+    ], at: [16.4, 0.5, 15.5], turn: [0, 12 deg, 20 deg], pair: true, blend: 1.6),
+    cut(ball([-6.5, -12.4, 23], d: [eye_w, 7, eye_h + 0.6]), blend: 0),
+    cut(ball([6.5, -12.4, 21.6], d: [eye_w, 7, eye_h - 0.4]), blend: 0),
+    cut(slab(mouth_shape(), 12, on: xz, at: [0, -17, 0]), blend: 0.5)
+  ], blend: 3, detail: 0.45)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

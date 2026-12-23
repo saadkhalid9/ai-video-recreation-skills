@@ -1,0 +1,19 @@
+partdown 2
+part "Low eyebrow" {
+  material "PLA"
+  color "#4a3830"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  use head = part("head.part")
+  // A brow pressed down in suspicion.
+  line = sculpt([
+    limb([[2.1, -15.4, 26.6], [3.4, -15.2, 27.8], [7.4, -13.9, 28.4], [11.8, -10.6, 26.8]], d: [1.8, 3.2, 3.2, 1.2])
+  ], blend: 0, detail: 0.3)
+  // Seat it on the face.
+  face_side = cut(import: head)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

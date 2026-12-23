@@ -1,0 +1,42 @@
+partdown 2
+part "Gold collar and placket" {
+  material "PLA"
+  color "#e3a92f"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  use coat = part("coat.part")
+  // One small diamond, cut to show the coat.
+  let bead = formula(x, z, is: slab(rect(1.5, 1.5), 30, on: xz, at: [x, -20, z], turn: [0, 45 deg, 0], pair: true))
+  // The embroidered bands down the chest and round the collar.
+  band = sculpt([
+    group([
+      limb([[0, 1, 58], [0, 1, 54], [0, 0.5, 47], [0, 0, 40], [0, 0, 32], [0, 0.5, 23], [0, 0.5, 16]], d: [[25, 17, 8], [34, 21, 12], [31, 21, 12], [27.5, 20, 10], [32, 24, 12], [40, 31, 12], [45, 37, 10]], blend: 0),
+      limb([[14, 1, 56], [22, 0.4, 52], [29.5, -2, 47]], d: [12.5, 13, 12.5], pair: true, blend: 3),
+      limb([[29.5, -2, 47], [36, -5, 48.4], [44, -9.2, 51.3]], d: [12.5, 13.2, 15.4], pair: true, blend: 1.5),
+      limb([[0, 1, 59.4], [0, 0.8, 63.2]], d: [[19.5, 18, 7], [20.5, 19, 5]], blend: 1),
+      cut(slab(circle(r: 14), 20, on: yz, at: [50.5, -12.6, 53.6], turn: [0, -17 deg, -27.5 deg], pair: true)),
+      cut(limb([[37.8, -6.0, 49.1], [44.5, -9.5, 51.5]], d: 10.4, pair: true)),
+      cut(limb([[-0.87, 1, 59.1], [0, 1, 64]], d: 12.9)),
+      cut(limb([[0, 1, 64], [0, 1, 70]], d: [15.5, 17])),
+      cut(slab(polygon([[-0.4, 57], [0.4, 57], [5.5, 72], [-5.5, 72]]), 14, on: xz, at: [0, -9, 0])),
+      cut(limb([[0, 0.5, 8], [0, 0.5, 24]], d: [[40, 32, 12], [28, 20, 8]])),
+      cut(slab(polygon([[-7.5, 8], [7.5, 8], [0.5, 35], [-0.5, 35]]), 30, on: xz, at: [0, -16, 0])),
+      cut(slab(rect(80, 80), 20, on: xy, at: [0, 0, 3]))
+    ], blend: 0.6),
+    raise(ball([0, 0, 40], d: 300), by: 0.8, blend: 1),
+    keep(group([
+      slab(polygon([[-4.4, 46.2], [4.4, 46.2], [4.6, 57], [4.4, 62.4], [0, 57], [-4.4, 62.4], [-4.6, 57]]), 24, on: xz, at: [0, -18.5, 0]),
+      slab(circle(r: 11.4), 3.2, on: xy, at: [0, 1, 63.4])
+    ], blend: 0)),
+    cut(group([
+      bead(2.5, 48), bead(2.5, 51), bead(2.5, 54), bead(2.5, 57),
+      slab(rect(0.5, 20), 1, on: xz, at: [0, -11.6, 48])
+    ], blend: 0))
+  ], blend: 0, detail: 0.35)
+  coat_side = cut(import: coat)
+
+  // The point where this piece joins the figure.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

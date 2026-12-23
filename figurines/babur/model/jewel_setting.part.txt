@@ -1,0 +1,24 @@
+partdown 2
+part "Turban jewel setting" {
+  material "PLA"
+  color "#e3a92f"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  use turban = part("turban.part")
+  // An oval gold setting with a beaded rim, and a socket for the plume.
+  setting = sculpt([
+    group([
+      limb([[0, 5, 0], [0, 0, 0]], d: [[8, 3, 10], [8, 2.6, 10]]),
+      ball(plot(t, from: 0, to: 11, count: 12, at: [3.7 * cos(30 deg * t), -1, 4.7 * sin(30 deg * t)]), d: 1.7, blend: 0.2),
+      cut(ball([0, -1.6, 0], d: [5.4, 5, 7.4])),
+      limb([[0, 3, 5], [0, 1, 6.6], [0, 0.8, 9]], d: [3, 4, 2], blend: 0.4),
+      ball([0, 0, -6], d: 2.4, blend: 0.4)
+    ], at: [6.2, -21.8, 42.3], turn: [-12 deg, 0, 14 deg])
+  ], blend: 0.4, detail: 0.3)
+  turban_side = cut(import: turban)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

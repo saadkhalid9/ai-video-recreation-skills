@@ -1,0 +1,16 @@
+partdown 2
+part "Teeth" {
+  material "PLA"
+  color "#efe0c0"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  use head = part("head.part")
+  // A short row of top teeth.
+  teeth = sculpt([limb([[-2, -13.4, 12.4], [2, -13.4, 12.3]], d: [[2.6, 4.4, 2.6]])], blend: 0, detail: 0.25)
+  lip_side = cut(import: head)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

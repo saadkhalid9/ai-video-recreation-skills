@@ -1,0 +1,19 @@
+partdown 2
+part "Slipper" {
+  material "PLA"
+  color "#c4302b"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  use legs = part("trousers.part")
+  // A pointed slipper with a curled toe.
+  slipper = sculpt([
+    limb([[8, 2.6, 6.2], [8.6, -4, 5.6], [10.4, -10.6, 5.6], [11.4, -14.4, 7.4], [11.2, -13.6, 10]], d: [[8.6, 9, 8], [8.8, 9, 6.6], [6.4, 7, 5.4], 3.2, 2]),
+    cut(slab(rect(80, 80), 10, on: xy, at: [0, 0, -2]))
+  ], blend: 1, detail: 0.4)
+  ankle = cut(import: legs)
+
+  // The point where this piece joins the figure.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

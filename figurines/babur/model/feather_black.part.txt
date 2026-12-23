@@ -1,0 +1,20 @@
+partdown 2
+part "Feather, black tip" {
+  material "PLA"
+  color "#4a3830"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The black tip of the plume, joined on a zigzag.
+  vane = sculpt([
+    group([
+      slab(path([0, 0], spline([[2.6, 3], [2.8, 8], [0.4, 13], [-4.2, 17.6], [-9.6, 20.2]]), line([-8.6, 17.4]), line([-9.8, 16.6]), line([-7.6, 14.2]), line([-8.2, 12.6]), line([-5.6, 10.4]), line([-6, 8.6]), line([-3.8, 6.4]), line([-3.8, 4.6]), line([-1.8, 2.6])), 2.6, on: xz, round: 1),
+      raise(limb([[0, -3, 0], [-0.4, -3, 7], [-3.4, -3, 13.5], [-8.6, -3, 19.4]], d: [[1.2, 6, 1.2]]), by: 0.5, blend: 0.5),
+      keep(slab(polygon([[-14, 11.2], [-7, 13.6], [-4.2, 10.6], [-1.6, 13.2], [0.4, 9.2], [6, 12.6], [6, 26], [-14, 26]]), 12, on: xz))
+    ], at: [6.2, -19.6, 49.5], turn: [-6 deg, 0, 6 deg])
+  ], blend: 0.3, detail: 0.3)
+
+  // The point where this piece joins the figure.
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

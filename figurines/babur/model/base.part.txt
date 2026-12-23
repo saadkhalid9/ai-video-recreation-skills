@@ -1,0 +1,20 @@
+partdown 2
+part "Stand" {
+  material "PLA"
+  color "#1f7a80"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  param base_d: length = 56 in 40..90 "Stand diameter"
+  param base_h: length = 3 in 2..8 "Stand thickness"
+  // A plain round stand, so that the big head does not tip him over.
+  sketch disc on xy { outline = circle(d: base_d) }
+  stand = extrude(disc, base_h)
+  soft_rim = fillet(edges(stand.top, stand.sides), 1)
+
+  // The point where this piece joins the figure.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The same point, turned, for the mirrored hands and slippers.
+  frame side_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

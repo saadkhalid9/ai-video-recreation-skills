@@ -1,0 +1,36 @@
+partdown 2
+part "Cape" {
+  material "PLA"
+  color "#efe0c0"
+  made by print(walls: 2, infill: 15, multicolor: true)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  or made by print(process: "SLS"), material "PA12"
+
+  use coat = part("coat.part")
+  // A short cape over the shoulders, pinned open at the chest and hanging behind.
+  cape = sculpt([
+    group([
+      limb([[0, 2, 58.4], [0, 2, 55], [0, 4, 47], [0, 6, 36], [0, 7.5, 26]], d: [[31, 23, 8], [46, 28, 13], [51, 31, 14], [52, 31, 14], [54, 31, 12]]),
+      limb([[9, 1, 59], [17, 1, 57], [25, 0.6, 52], [28, 2.5, 46]], d: [[12, 21, 10], [16, 19, 15.5], [17, 18, 17], [14, 17, 16]], pair: true, blend: 3),
+      cut(limb([[0, 1, 46], [0, 2.4, 38], [0, 3.4, 24], [0, 4, 14]], d: [[42, 23, 9], [46, 26, 12], [48, 27, 12], [50, 27, 12]])),
+      cut(slab(polygon([[-60, 0], [60, 0], [60, 42], [28, 42], [8.5, 51.5], [5.6, 56], [10, 72], [-10, 72], [-5.6, 56], [-8.5, 51.5], [-28, 42], [-60, 42]], corner: 1), 60, on: xz, at: [0, -31.5, 0])),
+      cut(slab(rect(120, 120), 30, on: xy, at: [0, 0, 7.5])),
+      cut(limb([[0, 1, 59.4], [0, 0.8, 63.2], [0, 0.8, 72]], d: [[21.6, 20.1, 7], [23.8, 22.3, 6], [24, 23, 6]])),
+      cut(slab(circle(r: 8), 40, on: xy, at: [0, 1, 66])),
+      cut(limb([[37.8, -6.0, 49.1], [44.5, -9.5, 51.5]], d: 12, pair: true))
+    ], blend: 0.6),
+    // Soft folds that fan out from the chest and run down the back.
+    raise(group([
+      limb([[7, -20, 56], [15, -20, 54], [24, -12, 50]], d: [0.6, 1.8, 1], pair: true),
+      limb([[8, -16, 59], [17, -14, 58], [27, -4, 52]], d: [0.6, 1.8, 1], pair: true),
+      limb([[0, 30, 56], [0, 34, 44], [0, 36, 24]], d: [0.6, 2, 2.4]),
+      limb([[8, 28, 56], [11, 32, 44], [12, 34, 24]], d: [0.6, 2, 2.4], pair: true),
+      limb([[15, 22, 56], [21, 26, 44], [22, 28, 24]], d: [0.6, 2, 2.4], pair: true),
+      limb([[22, 12, 55], [30, 14, 44], [31, 16, 24]], d: [0.6, 2, 2.4], pair: true)
+    ], on_surface: 0), by: -0.9, blend: 1.6)
+  ], blend: 1, detail: 0.45)
+  coat_side = cut(import: coat)
+
+  // The point where this piece joins the figure.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
