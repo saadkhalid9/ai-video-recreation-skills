@@ -1,0 +1,13 @@
+partdown 2
+part "Sash, slippers and gems" {
+  material "PLA"
+  color "#d5243a"
+  made by print(multicolor: true, supports: true, walls: 3, infill: 15)
+  or made by print(process: "SLA"), material "Standard resin" (density: 0.00118 g/mm3)
+  use gold = part("gold.part")
+  use ink = part("ink.part")
+
+  shapes = import("red_shape.part")
+  under_gold = cut(import: gold)
+  under_ink = cut(import: ink)
+}

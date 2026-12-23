@@ -1,0 +1,41 @@
+partdown 2
+part "Crown and gold trims" {
+  material "PLA"
+  color "#f2b51d"
+  made by print(multicolor: true, supports: true, walls: 4, infill: 15)
+  or made by print(process: "SLA"), material "Standard resin" (density: 0.00118 g/mm3)
+  // why: the other pieces read these sizes from here, so the sceptre and its crown stay in one place.
+  param sceptre_x: length = 60 in 57..63 "Sceptre, distance to the side"
+  param crown_tilt: angle = 17 in 0..22 "Tilt of the crown"
+  let sceptre_y = -6
+  let crown_z = 88
+  let sx = sceptre_x
+  let sy = sceptre_y
+  let tilt = crown_tilt
+
+  // The logo's melon ball: ten lobes that meet in grooves. With it, all the small gold on the figure.
+  let tip = formula(is: ball([0, -24.6, 17.5], d: 6))
+  trims = sculpt([
+    group([ball([6.2, 0, 0], d: [14.6, 9.6, 27], spin: 10)], at: [sx, sy, 82]),
+    // The crown: a flaring wall, scalloped round between its six points.
+    group([
+      limb([[0, 0, 0], [0, 0, 7], [0, 0, 18.5]], d: [[37, 37, 2], [41, 41, 2], [50, 50, 2]]),
+      cut(limb([[0, 0, -4], [0, 0, 7], [0, 0, 22.5]], d: [[32, 32, 2], [36.6, 36.6, 2], [48, 48, 2]])),
+      cut(ball([23, 0, 19.4], d: [24, 20.5, 20], spin: 6))
+    ], at: [sx, sy, crown_z], turn: [0, -tilt, 0], blend: 0.3),
+    // The balls on the crown's points; the front one is larger, as in the logo.
+    group([
+      group([tip()], spin: 6),
+      ball([0, -25, 19], d: 7.6),
+      group([slab(polygon([[-5.4, 0], [0, -7.2], [5.4, 0], [0, 7.2]], corner: 0.6), 3, on: xz, round: 1)], at: [0, -21.4, 9], turn: [12 deg, 0, 0])
+    ], at: [sx, sy, crown_z], turn: [0, -tilt, 0]),
+    // Belt buckle, collar clasp and the turban's brooch.
+    group([slab(ellipse(15, 11.5), 4, on: xz, round: 2)], at: [0, -31.6, 33]),
+    ball([0, -28.8, 45], d: [6.5, 5, 6.5]),
+    group([slab(ellipse(11.5, 14.5), 5, on: xz, round: 2.4)], at: [0, -30.6, 95], turn: [-10 deg, 0, 0]),
+    // The band between face and turban.
+    limb(plot(i, from: 0, to: 12, count: 13, at: [17.6 * cos(i * 30 deg), -3 + 17.8 * sin(i * 30 deg), 85.8]), d: 4),
+    // Pompoms on the slippers' toes.
+    ball([20.5, -37.5, 20.5], d: 5.6, pair: true)
+  ], blend: 0.4, detail: 0.4)
+}

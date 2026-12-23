@@ -1,0 +1,35 @@
+partdown 2
+// The red shapes before the other colours are cut out of them. red.part is the piece to print.
+part "Red shapes, uncut" {
+  material "PLA"
+  color "#d5243a"
+  use gold = part("gold.part")
+
+  // The sash is a ring round the belly, so the robe stays one piece inside it.
+  let sash = formula(is: group([
+    limb([[0, -1, 30], [0, -1, 33], [0, -1, 36]], d: [[65, 60, 5], [67, 62, 5], [65, 60, 5]]),
+    raise(limb([[-34, -12, 34], [0, -33, 32], [34, -12, 34]], d: 1.6), by: -0.8, blend: 0.8),
+    cut(limb([[0, -1, 22], [0, -1, 44]], d: [[56, 51, 6], [56, 51, 6]]))
+  ], blend: 1))
+  // Curled slippers: the toes rise well short of a sharp point.
+  let slipper = formula(is: limb([[12.5, -20, 11.5], [16, -29, 11.2], [19, -36.5, 12], [20.6, -40, 16], [20.5, -37.5, 20]], d: [13, 14, 8.5, 5, 4.6], pair: true))
+  let diamond = formula(w, h, is: slab(polygon([[-w / 2, 0], [0, -h / 2], [w / 2, 0], [0, h / 2]]), 6.4, on: xz, round: w * 0.62))
+  trims = sculpt([
+    sash(),
+    slipper(),
+    // The under-robe shows where the robe opens, and the sash's end hangs at the hip.
+    limb([[0, -25.2, 11], [0, -26.9, 20], [0, -28, 28]], d: [[19, 3.4, 5], [13, 3.4, 5], [7, 3.4, 5]]),
+    limb([[-17, -26.5, 31], [-20, -26.4, 26], [-23.5, -23.5, 20]], d: [[6, 5, 5], [7.5, 4.4, 5], [9, 4, 4]]),
+    // A lopsided smile under the moustache.
+    limb([[-4, -23.8, 57], [1, -24.3, 56], [6, -22.6, 58]], d: [1.8, 3, 1.6]),
+    // The cap that shows above the turban's last wrap.
+    ball([0, -1, 111.5], d: [18, 18, 14]),
+    // The logo's red diamond, and a smaller one on the turban.
+    group([
+      group([diamond(8, 11)], at: [0, -22.6, 9], turn: [12 deg, 0, 0]),
+      // why: the velvet lining also holds the crown on the ball, which the logo leaves floating.
+      ball([0, 0, 4], d: [38, 38, 12])
+    ], at: [gold.sceptre_x, gold.sceptre_y, gold.crown_z], turn: [0, -gold.crown_tilt, 0]),
+    group([diamond(6.5, 9)], at: [0, -32, 95], turn: [-10 deg, 0, 0])
+  ], blend: 0.4, detail: 0.55)
+}

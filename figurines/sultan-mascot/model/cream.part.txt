@@ -1,0 +1,17 @@
+partdown 2
+part "Face, turban and ermine" {
+  material "PLA"
+  color "#fbeed3"
+  made by print(multicolor: true, supports: true, walls: 3, infill: 15)
+  or made by print(process: "SLA"), material "Standard resin" (density: 0.00118 g/mm3)
+  use gold = part("gold.part")
+  use handle = part("handle.part")
+  use ink = part("ink.part")
+  use red_shape = part("red_shape.part")
+
+  shapes = import("cream_shape.part")
+  under_gold = cut(import: gold)
+  under_handle = cut(import: handle)
+  under_ink = cut(import: ink)
+  under_red = cut(import: red_shape)
+}

@@ -1,0 +1,10 @@
+partdown 2
+assembly "Hold My Sceptre sultan" {
+  // Six pieces that touch without gaps: the printer lays them down as one object in four colours.
+  use navy = part("navy.part")
+  use cream = part("cream.part")
+  use gold = part("gold.part")
+  use handle = part("handle.part")
+  use red = part("red.part")
+  use ink = part("ink.part")
+}

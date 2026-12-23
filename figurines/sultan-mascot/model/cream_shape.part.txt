@@ -1,0 +1,56 @@
+partdown 2
+// The cream shapes before the other colours are cut out of them. cream.part is the piece to print.
+part "Cream shapes, uncut" {
+  material "PLA"
+  color "#fbeed3"
+  use gold = part("gold.part")
+  let sx = gold.sceptre_x
+  let sy = gold.sceptre_y
+
+  // One finger of the fist round the sceptre, at a height above the fist's middle.
+  let finger = formula(z, d, is: limb([[-5.5, -3.5, z], [0, -6.8, z], [5.6, -4, z], [6.6, 1.5, z]], d: d))
+  // A turban wrap: overlapping strands that climb, like twisted cloth.
+  let wrap = formula(r, z, d, n, is: group([
+    limb([[r - 1.5, -r * 0.42, -3], [r, 0, 0], [r - 1.5, r * 0.42, 3]], d: [d - 3, d, d - 3], spin: n)
+  ], at: [0, -1, z], blend: 0.8))
+
+  figure = sculpt([
+    // Head, cheeks, nose, ears and the two bulging eyes.
+    group([
+      ball([0, -3, 70], d: [40, 37, 36]),
+      ball([11.5, -14.5, 66], d: [14, 12, 12], pair: true),
+      ball([19.5, -3, 69], d: [6, 8, 11], pair: true),
+      ball([7.2, -18.4, 73], d: [12.6, 12, 13], pair: true, blend: 0.4),
+      ball([0, -23.5, 67], d: [10.5, 11, 9.5], blend: 1.5)
+    ], blend: 3),
+    // The turban, huge on purpose, and its solid middle.
+    ball([0, -1, 95], d: [46, 46, 26]),
+    wrap(21.5, 91, 15.5, 9),
+    wrap(16, 101, 14, 7),
+    wrap(8, 108, 11, 5),
+    // The turban's loose end hangs down the back.
+    limb([[6, 20, 90], [8, 20.5, 76], [9.5, 17.6, 62], [11, 20.5, 50], [12, 25.6, 41]], d: [[9, 6, 6], [11, 5, 6], [12, 4.6, 6], [13, 4.6, 6], [15, 4, 5]], blend: 1),
+    // Ermine: collar, a trim down the front, the hem and two cuffs.
+    limb(plot(i, from: 0, to: 16, count: 17, at: [18.5 * cos(i * 22.5 deg), -4 + 20.5 * sin(i * 22.5 deg), 56 + 11 * min(0, sin(i * 22.5 deg))]), d: 9),
+    limb([[0, -28.8, 37], [0, -26.4, 43], [0, -22.8, 48]], d: [[9, 4.4, 5]]),
+    limb([[9.5, -24.8, 11], [6.5, -26.6, 20], [3.6, -28.2, 29]], d: [[5, 4.6, 5]], pair: true),
+    limb(plot(i, from: 0, to: 24, count: 25, at: [28.2 * cos(i * 15 deg), -1 + 24.2 * sin(i * 15 deg), 9.4]), d: [[6.5, 6.5, 8.4]]),
+    group([slab(circle(r: 8.6), 6.5, on: yz, round: 5)], at: [46.5, -5.6, 50.2], turn: [0, -16 deg, -6 deg]),
+    group([slab(circle(r: 8.2), 6.5, on: yz, round: 5)], at: [-35, -9.5, 38.2], turn: [0, 18 deg, -62 deg]),
+    // The left fist holds the sceptre, thumb up along the shaft.
+    group([
+      ball([-5.5, 0.5, 0], d: [12, 12, 14.5]),
+      finger(-5.3, 4.2), finger(-1.7, 4.5), finger(2, 4.4), finger(5.5, 3.9),
+      limb([[-5, -3, 5], [-2.5, -6, 8.3], [1, -6.2, 9.6]], d: [5, 4.4, 3.8])
+    ], at: [sx, sy, 48], blend: 0.8),
+    // The right fist rests on the hip.
+    group([
+      ball([0, 0, 0], d: [13, 12, 12.5]),
+      limb([[-4.6, -4.6, 3.6], [0, -6.2, 4], [4.4, -4.4, 3.4]], d: 3.8),
+      limb([[-4.8, -5.2, 0.2], [0, -6.8, 0.4], [4.6, -5, 0]], d: 4),
+      limb([[-4.4, -4.8, -3.2], [0, -6.4, -3.2], [4.2, -4.6, -3.4]], d: 3.8)
+    ], at: [-28.5, -20.5, 34.5], turn: [0, 0, -25 deg], blend: 0.8),
+    // The crown's ermine band.
+    group([slab(circle(r: 21) - circle(r: 16.6), 6.6, on: xy, round: 3)], at: [sx, sy, gold.crown_z], turn: [0, -gold.crown_tilt, 0])
+  ], blend: 0.6, detail: 0.6)
+}

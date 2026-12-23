@@ -1,0 +1,26 @@
+partdown 2
+part "Robe and stand" {
+  material "PLA"
+  color "#2c479f"
+  made by print(multicolor: true, supports: true, walls: 3, infill: 15)
+  or made by print(process: "SLA"), material "Standard resin" (density: 0.00118 g/mm3)
+  use ink = part("ink.part")
+  use red_shape = part("red_shape.part")
+  use cream_shape = part("cream_shape.part")
+
+  figure = sculpt([
+    // The robe: a big round belly on a slightly narrower hem.
+    limb([[0, -1, 6], [0, -1, 15], [0, -1, 24], [0, -1, 33], [0, -1, 42], [0, -1, 50], [0, -1, 57]],
+      d: [[56, 48, 5], [56, 49, 5], [60, 54, 5], [62, 57, 5], [57, 51, 5], [46, 40, 5], [32, 28, 5]]),
+    // The left sleeve reaches out to the sceptre, the right one bends to the hip.
+    limb([[14, -1, 50], [24, -1, 47], [34, -3, 45.5], [42.6, -4.9, 48.9]], d: [17, 15.5, 15, 14.5], blend: 3),
+    limb([[-14, -1, 50], [-28, 3, 47], [-39, 1, 42], [-37, -5, 39.8]], d: [17, 16, 15.5, 14], blend: 3)
+  ], blend: 1, detail: 0.7)
+  // The stand is wide enough to carry the outstretched sceptre.
+  sketch stand_plan on xy { outline = move(ellipse(120, 84), by: [22, -2]) }
+  stand = extrude(stand_plan, 5)
+  under_ink = cut(import: ink)
+  under_red = cut(import: red_shape)
+  under_cream = cut(import: cream_shape)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

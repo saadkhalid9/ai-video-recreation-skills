@@ -1,0 +1,27 @@
+partdown 2
+part "Sceptre handle and stand rim" {
+  material "PLA"
+  color "#f2b51d"
+  made by print(multicolor: true, supports: true, walls: 4, infill: 15)
+  or made by print(process: "SLA"), material "Standard resin" (density: 0.00118 g/mm3)
+  use gold = part("gold.part")
+  let sx = gold.sceptre_x
+  let sy = gold.sceptre_y
+
+  // The handle, turned: pommel ball and collars, in the logo's order and proportions.
+  sketch handle_half on xz(-sy) {
+    half = path([sx, 5], line([sx + 3.2, 5]), line([sx + 3.2, 7.6]), arc([sx + 4.2, 18.8], through: [sx + 6.6, 13.2]), line([sx + 3.2, 21.6]),
+      arc([sx + 3.2, 25], through: [sx + 4.7, 23.3]), line([sx + 2, 25]), line([sx + 2, 57.6]), line([sx + 4.4, 57.6]),
+      arc([sx + 4.4, 61.8], through: [sx + 6.4, 59.7]), line([sx + 6.4, 66.2]), line([sx + 7.6, 66.2]), arc([sx + 7.6, 71.6], through: [sx + 10, 68.9]), line([sx, 72]))
+  }
+  handle = revolve(handle_half, axis: y, at: sx)
+  // The shaft has eight flats, and widens upward.
+  // rough: the flats follow the logo's shading, which only hints at them.
+  sketch shaft_low on xy(24.6) { outline = move(ngon(8, across: 6.2), by: [sx, sy]) }
+  sketch shaft_high on xy(58) { outline = move(ngon(8, across: 8.6), by: [sx, sy]) }
+  shaft = loft([shaft_low, shaft_high])
+  under_crown = cut(import: gold)
+  // The rim round the stand.
+  sketch rim_plan on xy { rim = move(ellipse(126, 90) - ellipse(120, 84), by: [22, -2]) }
+  stand_rim = extrude(rim_plan, 4)
+}
