@@ -1,0 +1,57 @@
+doing all Sketching
+part robe
+lathe z 0 0 4 31,0 30,6 23,40 21,58 24,72 12,84 smooth
+part collar
+ball 0 1 80 66 38 24
+part head
+ball 0 -3 95 22 21 25
+part turban
+ball 0 0 117 48 44 31
+part plume
+tube 6 14,-6,122 24,-3,136 34,1,134 39,3,122
+part arm
+tube 13 -25,-3,74 -33,-10,60 -20,-27,64
+part cup
+lathe z -19 -31 66 2.5,0 3,1.5 5.5,5 6.5,9
+---
+part base
+lathe z 0 0 0 36,0 36,3 34,5 smooth
+part robe on base
+lathe z 0 0 5 31,0 31,3 27,22 23,42 23,58 25,68 14,78 smooth
+box -5 -31 5 5 -24 9 round 2
+plate y -27 -24 -7,6 7,6 5,44 -5,44
+tube 1.6 -8,-31,7 -7,-27,26 -6,-24,45 mirror x
+part sash on robe
+lathe z 0 0 44 24,0 25.5,3 25.5,7 24,10 smooth
+ball 0 -25 49 9 5 9
+part collar on robe
+ball 0 2 78 68 38 20
+ball -25 -2 74 22 30 22 mirror x
+ball -14 -16 68 14 12 26 mirror x
+part head turns z 0 0 86 -30 30
+rod 0 0 80 0 0 90 14
+ball 0 -3 97 23 22 27
+ball 0 -14 95 5 6 7
+ball -5 -12.5 99 6 3 3.4 mirror x
+tube 2 -9,-13,103.5 -2,-15,100.5 mirror x
+tube 1.6 0,-14.5,91.5 -4,-14,91 -7,-12.5,89.5 mirror x
+ball 0 -8 85 17 13 10
+ball -11.5 -1 96 4 5 7 mirror x
+part turban on head
+ball 0 1 117 50 46 30
+tube 7 -19,-9,108 -8,-19,112 8,-19,118 19,-9,124
+tube 7 19,-9,108 8,-19,112 -8,-19,118 -19,-9,124
+ball 0 -22 117 10 4 14
+ball 0 -24 117 5 3 7
+part plume on turban
+tube 5 4,-20,122 14,-14,131 26,-6,134 37,0,130 41,2,121
+tube 3.5 6,-18,122 18,-10,127 30,-2,126 35,1,118
+part arm on robe
+tube 14 -27,-2,74 -35,-9,60 -28,-22,60
+tube 15 27,-2,74 34,-4,58 27,-14,48
+ball -24 -28 62 10 10 9
+ball 24 -18 47 10 10 9
+part cup on arm turns z -22 -31 66 -40 40
+lathe z -22 -32 64 2.5,0 3,1.5 5.5,5 6.5,10
+did Shaped the glowering sultan
+doing all Working out the pose

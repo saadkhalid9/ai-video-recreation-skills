@@ -1,0 +1,6 @@
+.env
+.env.*
+node_modules/
+*.mesh.txt
+artifact-type/
+.DS_Store

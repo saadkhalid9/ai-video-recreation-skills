@@ -1,0 +1,72 @@
+doing all Sketching
+part coat
+lathe Z 0 0 14 24,0 22,10 17,30 15,38 17,48 12,56 0,58
+part legs
+rod -8 0 3 -8 0 18 11 mirror X
+part head
+ball 0 -1 81 30 28 30
+part turban
+ball 0 1 101 46 42 28
+part arms
+tube 9 -15,0,65 -27,-3,52 -38,-12,58 mirror X
+part feather
+tube 4 4,-19,104 6,-16,116 12,-10,122
+---
+part base
+lathe Z 0 0 0 30,0 30,3 28,5 0,5
+part coat
+lathe Z 0 0 16 25,0 23,10 18,28 15,36 smooth
+lathe Z 0 0 52 15,0 18,6 17,12 11,17 0,18
+part sash
+lathe Z 0 0 47 16,0 17.5,2 17.5,6 16,8
+box 6 -20 28 12 -16 50 round 1
+part legs
+rod -8 0 5 -8 0 20 12 mirror X
+ball -9 -7 8 13 24 9 mirror X
+part arms
+tube 10 -15,0,64 -27,-2,52 -38,-12,58 mirror X
+part cuffs
+rod -32 -7 55 -37 -11 57.5 12 mirror X
+part hands
+ball -43 -15 61 12 10 5 mirror X
+tube 3 -45,-18,62 -50,-22,67 mirror X
+tube 3 -47,-15,62 -53,-16,68 mirror X
+tube 3 -41,-19,62 -42,-25,67 mirror X
+part cape on coat
+tube 9 -14,-9,67 -19,2,65 -12,12,64 12,12,64 19,2,65 14,-9,67
+plate Y 12 15 -16,66 16,66 24,34 -24,34 round 1
+part head
+ball 0 -1 82 31 28 30
+ball -16 0 81 5 6 8 mirror X
+ball 0 -16 80 5 5 5
+part eyes on head
+ball -6 -13 84 8 5 9 mirror X
+part mouth on head
+ball 0 -13.5 73 8 4 6
+part hair
+ball -14 3 84 9 15 16 mirror X
+part turban
+ball 0 1 103 48 44 26
+tube 9 -22,0,99 -10,-19,95 10,-19,99 22,0,105
+tube 8 -20,-6,106 -4,-19,102 14,-15,108
+part jewel on turban
+ball 4 -21 102 8 4 10
+part feather on turban
+tube 4 4,-20,106 6,-17,114 11,-11,120
+did Added his face and hands
+doing head Shaping his baffled face
+---
+part brows
+tube 2.5 -11,-14,90 -7,-16,92 -2,-16,90
+tube 2.5 2,-16,88 7,-16,89 11,-13,91
+part collar
+lathe Z 0 0 66 10,0 9,5 7,5 7,0
+part trim
+box -3 -20 30 3 -17 47 round 1
+box -2.5 -16 54 2.5 -13 66 round 1
+part hair
+ball -14 2 84 9 15 16 mirror X
+ball -15 -3 76 7 9 10 mirror X
+ball -6 -13 93 9 6 5
+did Added brows, collar and trim
+doing head Refining face and turban
